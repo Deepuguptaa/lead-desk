@@ -7,3 +7,11 @@
 **Cause:** `start` had no timezone offset, so it used the server's local time. The code assumed Lambda runs in IST because it is in Mumbai, but Lambda's clock is UTC by default. Leads from 12:00 AM to 5:30 AM IST were skipped.
 
 **Fix:** Added `+05:30` to `start`, matching `end`.
+
+## 2. "Leads today" counter drops to zero
+
+**How I found it:** I used an AI tool to look at `server/app.js`. I added a test with two copies of the API: a lead sent to one was not counted by the other.
+
+**Cause:** The count was kept in memory. Lambda runs several copies and shuts idle ones down, so each had its own count, starting at zero.
+
+**Fix:** `/api/stats` now counts today's leads (from IST midnight) in the database.
