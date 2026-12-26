@@ -1,0 +1,9 @@
+# Incidents
+
+## 1. Late-night leads missing from the morning summary
+
+**How I found it:** I used an AI tool to look at `server/lib/digest.js`. Then I added a test with TZ=UTC. It failed: the summary window started at 00:00 UTC (5:30 AM IST), not at 12:00 AM IST.
+
+**Cause:** `start` had no timezone offset, so it used the server's local time. The code assumed Lambda runs in IST because it is in Mumbai, but Lambda's clock is UTC by default. Leads from 12:00 AM to 5:30 AM IST were skipped.
+
+**Fix:** Added `+05:30` to `start`, matching `end`.
