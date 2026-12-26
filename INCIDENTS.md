@@ -32,3 +32,11 @@
 **Cause:** Managers were treated like admins and got every lead. Also, opening a lead or adding a note by id did not check permissions for anyone.
 
 **Fix:** Managers are limited to their own team, and both by-id routes now use the same access rule as the list.
+
+## 5. Notes show up empty after the migration
+
+**How I found it:** I used an AI tool to look at the migration files. I added a test that writes a note before migration 003 and reads it after: the content was empty.
+
+**Cause:** 003 copied `body` to `content` only `WHERE content IS NOT NULL`. The new column was empty on every row, so nothing was copied. The text was still safe in `body`.
+
+**Fix:** Added migration 004 to copy `body` where `content` is empty. I did not edit 003 because it has already run in production.
