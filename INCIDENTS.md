@@ -40,3 +40,11 @@
 **Cause:** 003 copied `body` to `content` only `WHERE content IS NOT NULL`. The new column was empty on every row, so nothing was copied. The text was still safe in `body`.
 
 **Fix:** Added migration 004 to copy `body` where `content` is empty. I did not edit 003 because it has already run in production.
+
+## 6. Duplicate leads and duplicate thank-you messages
+
+**How I found it:** I used an AI tool to look at the form and `POST /api/leads`. I added a test that sends the same `submission_id` twice at once: it saved two leads and sent two emails.
+
+**Cause:** The form sends a `submission_id`, but the server never checked it.
+
+**Fix:** Migration 005 makes `submission_id` unique. The lead is saved first, and the email is sent only for a new row. Limitation: if sending the email fails, the lead stays saved and a retry does not resend it.
