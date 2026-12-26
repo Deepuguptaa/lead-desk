@@ -15,3 +15,12 @@
 **Cause:** The count was kept in memory. Lambda runs several copies and shuts idle ones down, so each had its own count, starting at zero.
 
 **Fix:** `/api/stats` now counts today's leads (from IST midnight) in the database.
+
+## 3. Leads list takes several seconds to load
+
+**How I found it:** I used an AI tool to look at the list route in 
+`server/app.js`. I added a test that counts database queries: 20 leads needed 42 queries.
+
+**Cause:** For every lead the API ran two more queries (owner name and notes count). With a ~10 ms round trip each, 400 leads take about 8 seconds.
+
+**Fix:** One query now returns the leads with owner name and notes count.
