@@ -24,3 +24,11 @@
 **Cause:** For every lead the API ran two more queries (owner name and notes count). With a ~10 ms round trip each, 400 leads take about 8 seconds.
 
 **Fix:** One query now returns the leads with owner name and notes count.
+
+## 4. A sales manager can see Accounts leads
+
+**How I found it:** I used an AI tool to look at `server/lib/access.js` and the lead routes. I added a test where a sales manager lists, opens and comments on an accounts lead.
+
+**Cause:** Managers were treated like admins and got every lead. Also, opening a lead or adding a note by id did not check permissions for anyone.
+
+**Fix:** Managers are limited to their own team, and both by-id routes now use the same access rule as the list.
