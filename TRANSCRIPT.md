@@ -1,1 +1,3 @@
-[Claude: https://claude.ai/chat/a52aba44-6688-3a9b-b4d8-a88eafdc37af](https://claude.ai/share/797368be-283d-4a8d-be40-59a50eb90fc0)
+# AI transcripts
+
+- Claude: https://claude.ai/share/797368be-283d-4a8d-be40-59a50eb90fc0
